@@ -27,7 +27,7 @@ final class ApplicationResolverTests: XCTestCase {
         // Then: 应该返回有效的应用信息
         XCTAssertNotNil(appInfo, "Preview 应该被找到")
         XCTAssertEqual(appInfo?.bundleID, bundleID)
-        XCTAssertEqual(appInfo?.name, "Preview", "应用名称应该是 Preview")
+        XCTAssertFalse(appInfo?.name.isEmpty ?? true, "应提供系统语言对应的应用名称")
         XCTAssertNotNil(appInfo?.path, "应该有有效的路径")
         XCTAssertTrue(appInfo?.path.path.hasSuffix(".app") ?? false, "路径应该以 .app 结尾")
 

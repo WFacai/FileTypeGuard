@@ -24,3 +24,9 @@ Package.resolved
 # Misc
 *.swp
 *~
+
+# Local build output and developer tools
+/build/
+/skills/
+*.xcarchive/
+*.dmg

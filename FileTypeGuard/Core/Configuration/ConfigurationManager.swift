@@ -11,14 +11,17 @@ final class ConfigurationManager {
     // MARK: - Singleton
 
     static let shared = ConfigurationManager()
-    private init() {}
+    init(configurationDirectory: URL? = nil) {
+        self.configurationDirectory = configurationDirectory
+    }
 
     // MARK: - Properties
 
     private let fileManager = FileManager.default
+    private let configurationDirectory: URL?
     private var configurationURL: URL {
         let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        let appDirectory = appSupport.appendingPathComponent("FileTypeGuard")
+        let appDirectory = configurationDirectory ?? appSupport.appendingPathComponent("FileTypeGuard")
 
         // 确保目录存在
         try? fileManager.createDirectory(at: appDirectory, withIntermediateDirectories: true)

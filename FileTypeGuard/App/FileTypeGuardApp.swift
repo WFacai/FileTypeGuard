@@ -22,6 +22,15 @@ struct FileTypeGuardApp: App {
         }
         .defaultSize(width: 900, height: 600)
 
+        Window(String(localized: "protected_types"), id: "rule-editor") {
+            FileTypePickerView(editingRule: appCoordinator.ruleEditorRequest.editingRule) { rule in
+                appCoordinator.applySavedRule(rule)
+            }
+                .id(appCoordinator.ruleEditorRequest.id)
+        }
+        .defaultSize(width: 900, height: 600)
+        .windowResizability(.contentMinSize)
+
         // 隐藏 Dock 图标时，通过菜单栏图标访问应用
         MenuBarExtra(String(localized: "open_filetypeguard"), systemImage: "shield.checkered", isInserted: menuBarInserted) {
             MenuBarMenuView()
@@ -63,6 +72,7 @@ final class AppCoordinator: ObservableObject {
     @Published var isMonitoring = false
     @Published var lastCheckTime: Date?
     @Published var hideDockIcon = false
+    @Published var ruleEditorRequest = RuleEditorRequest()
 
     // MARK: - Initialization
 
@@ -119,6 +129,7 @@ final class AppCoordinator: ObservableObject {
 
         monitor.stopMonitoring()
         isMonitoring = false
+        protectionEngine.cancelScheduledScan()
 
         print("✅ AppCoordinator: 监控已停止")
     }
@@ -126,6 +137,10 @@ final class AppCoordinator: ObservableObject {
     /// 手动触发检查
     func checkNow() {
         monitor.checkNow()
+    }
+
+    func applySavedRule(_ rule: ProtectionRule) {
+        protectionEngine.applySavedRule(rule)
     }
 
     // MARK: - Private Methods
@@ -137,6 +152,7 @@ final class AppCoordinator: ObservableObject {
             guard let self = self else { return }
 
             Task { @MainActor in
+                guard self.isMonitoring else { return }
                 self.lastCheckTime = Date()
                 self.protectionEngine.validateAllRules()
             }

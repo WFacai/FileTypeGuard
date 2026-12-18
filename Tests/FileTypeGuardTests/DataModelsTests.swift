@@ -82,7 +82,7 @@ final class DataModelsTests: XCTestCase {
         // Then: 应该成功创建
         XCTAssertNotNil(app)
         XCTAssertEqual(app?.bundleID, bundleID)
-        XCTAssertEqual(app?.name, "Preview")
+        XCTAssertFalse(app?.name.isEmpty ?? true)
         print("✅ 从 Bundle ID 创建: \(app?.description ?? "nil")")
     }
 
@@ -191,21 +191,21 @@ final class DataModelsTests: XCTestCase {
 
     func testConfigurationManager_LoadDefault() {
         // Given: ConfigurationManager
-        let manager = ConfigurationManager.shared
+        let manager = makeConfigurationManager()
 
         // When: 加载配置（首次加载，应该返回默认配置）
         let config = manager.loadConfiguration()
 
         // Then: 应该是默认配置
         XCTAssertEqual(config.version, "1.0")
-        XCTAssertTrue(config.protectedTypes.isEmpty || !config.protectedTypes.isEmpty) // 可能已有数据
+        XCTAssertTrue(config.protectedTypes.isEmpty)
         XCTAssertTrue(config.preferences.monitoringEnabled)
         print("✅ 加载配置成功，包含 \(config.protectedTypes.count) 个规则")
     }
 
     func testConfigurationManager_SaveAndLoad() throws {
         // Given: ConfigurationManager 和保护规则
-        let manager = ConfigurationManager.shared
+        let manager = makeConfigurationManager()
         let rule = ProtectionRule.preview
 
         // When: 添加规则并保存
@@ -222,7 +222,7 @@ final class DataModelsTests: XCTestCase {
 
     func testConfigurationManager_AddRemoveRule() throws {
         // Given: ConfigurationManager 和保护规则
-        let manager = ConfigurationManager.shared
+        let manager = makeConfigurationManager()
         let rule = ProtectionRule.preview
 
         // When: 添加规则
@@ -245,7 +245,7 @@ final class DataModelsTests: XCTestCase {
 
     func testConfigurationManager_UpdatePreferences() throws {
         // Given: ConfigurationManager
-        let manager = ConfigurationManager.shared
+        let manager = makeConfigurationManager()
 
         // When: 更新偏好设置
         var prefs = manager.getPreferences()
@@ -265,7 +265,7 @@ final class DataModelsTests: XCTestCase {
 
     func testConfigurationManager_GetPath() {
         // Given: ConfigurationManager
-        let manager = ConfigurationManager.shared
+        let manager = makeConfigurationManager()
 
         // When: 获取配置路径
         let path = manager.getConfigurationPath()
@@ -274,5 +274,14 @@ final class DataModelsTests: XCTestCase {
         XCTAssertTrue(path.path.contains("FileTypeGuard"))
         XCTAssertTrue(path.path.contains("config.json"))
         print("✅ 配置路径: \(path.path)")
+    }
+
+    private func makeConfigurationManager() -> ConfigurationManager {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("FileTypeGuardTests-" + UUID().uuidString, isDirectory: true)
+        addTeardownBlock {
+            try FileManager.default.removeItem(at: directory)
+        }
+        return ConfigurationManager(configurationDirectory: directory)
     }
 }

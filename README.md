@@ -1,5 +1,7 @@
 # FileTypeGuard
 
+这是 [FileTypeGuard](https://github.com/yibie/FileTypeGuard) 的个人源码维护版。查看[个人版变更记录与构建说明](docs/PERSONAL.md)。
+
 **Your files, always opening your way.**
 
 A lightweight macOS utility that locks your file type associations and automatically restores them when third-party apps change them without your permission.
@@ -28,43 +30,9 @@ Many apps silently hijack your default file associations during installation or 
 - **Localized** — English, Japanese, Simplified Chinese, Traditional Chinese
 - **Zero dependencies** — Pure Swift + SwiftUI, no third-party libraries
 
-## Install
+## Build from source
 
-### Homebrew (recommended)
-
-```bash
-brew tap yibie/tap
-brew install --cask filetypeguard
-```
-
-### Manual
-
-Download the latest `FileTypeGuard.zip` from [Releases](https://github.com/yibie/FileTypeGuard/releases), unzip, and move `FileTypeGuard.app` to `/Applications`.
-
-## Requirements
-
-- macOS 13.0 (Ventura) or later
-- Xcode 15.0+ (for building from source)
-
-## Build
-
-### With Xcode
-
-```bash
-git clone https://github.com/user/FileTypeGuard.git
-cd FileTypeGuard
-xcodegen generate
-open FileTypeGuard.xcodeproj
-```
-
-Then build and run from Xcode (Cmd+R).
-
-### With Swift Package Manager
-
-```bash
-swift build
-swift run FileTypeGuard
-```
+This fork is distributed as source code. See the [personal edition notes](docs/PERSONAL.md) for the build instructions, verified environment, and changelog. For the original project's published binaries, see [upstream releases](https://github.com/yibie/FileTypeGuard/releases).
 
 ## Usage
 
@@ -99,7 +67,7 @@ FileTypeGuard/
 
 ## Note
 
-This app requires the App Sandbox to be disabled in order to access the Launch Services API. It is not suitable for Mac App Store distribution. Distribute via GitHub Releases or DMG.
+This app requires the App Sandbox to be disabled in order to access the Launch Services API. This fork provides source code for local builds.
 
 ## License
 

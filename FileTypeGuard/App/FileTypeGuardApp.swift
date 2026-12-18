@@ -42,7 +42,7 @@ struct MenuBarMenuView: View {
 
         Divider()
 
-        Button(String(localized: "quit_filetypeguard")) {
+        Button(String(localized: "quit")) {
             NSApp.terminate(nil)
         }
     }

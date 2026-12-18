@@ -2926,6 +2926,7 @@
       }
     },
     "hide_dock_icon" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3067,6 +3068,7 @@
       }
     },
     "log_records" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3437,6 +3439,7 @@
       }
     },
     "open_filetypeguard" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3551,6 +3554,7 @@
       }
     },
     "protected_types" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3578,30 +3582,31 @@
         }
       }
     },
-    "quit_filetypeguard" : {
+    "quit" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quit FileTypeGuard"
+            "value" : "Quit"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FileTypeGuard を終了"
+            "value" : "終了"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "退出 FileTypeGuard"
+            "value" : "退出"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "結束 FileTypeGuard"
+            "value" : "結束"
           }
         }
       }
@@ -4301,6 +4306,7 @@
       }
     },
     "settings" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

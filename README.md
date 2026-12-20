@@ -8,6 +8,21 @@ A lightweight macOS utility that locks your file type associations and automatic
 
 ![FileTypeGuard Demo](pics/demo1.png)
 
+## 分支与上游贡献
+
+- [`main`](https://github.com/WFacai/FileTypeGuard/tree/main) 是此 Fork 的默认分支，提供已验证的个人版源码。
+- [`dev`](https://github.com/WFacai/FileTypeGuard/tree/dev) 用于日常开发、集成和验证。通过验证的改动再合入 `main`。
+
+下列功能分支分别向原作者的 `yibie/FileTypeGuard:main` 提交独立的 PR。
+
+| PR 源分支 | 改动 |
+| --- | --- |
+| `codex/macos27-startup` | [#11 修复 macOS 27 启动卡死](https://github.com/yibie/FileTypeGuard/pull/11) |
+| `fix/url-scheme-handler-deprecation` | [#12 更新 URL Scheme 查询接口](https://github.com/yibie/FileTypeGuard/pull/12) |
+| `codex/prevent-repeated-authorization` | [#13 防止重复授权弹窗](https://github.com/yibie/FileTypeGuard/pull/13) |
+| `codex/split-view-toolbar-alignment` | [#14 对齐主窗口工具栏和详情布局](https://github.com/yibie/FileTypeGuard/pull/14) |
+| `codex/native-rule-editor` | [#15 让规则编辑窗口支持缩放及原生控件](https://github.com/yibie/FileTypeGuard/pull/15) |
+
 ## The Problem
 
 Many apps silently hijack your default file associations during installation or updates. You set Preview as your PDF reader, then one day Adobe Acrobat takes over. You fix it, and it happens again. FileTypeGuard puts an end to this.
